@@ -364,18 +364,17 @@ Then reload the tab and send a message. You will see, in the console:
 Scripts in a web page and scripts in an extension live in **two separate "rooms"** that can't see each other's variables. AI Usage Bar puts one script in each room.
 
 ```mermaid
-flowchart LR
-    subgraph PAGE["Chat page: claude.ai or chatgpt.com"]
-        A["Site code calls fetch"] --> B["interceptor.js watches a copy"]
+flowchart TD
+    subgraph PAGE["Chat page"]
+        A["The site sends your message"] --> B["interceptor.js<br>reads a copy"]
     end
-    B -- "postMessage: model, effort, text, usage data" --> C
     subgraph EXT["Extension"]
-        C["content.js counts, learns, stores, polls"] --> D[("chrome.storage.local")]
-        C --> E["Usage box on the page"]
-        D --> F["Popup"]
-        F -- "switches and settings" --> D
+        C["content.js<br>counts and learns"] --> E["Usage box<br>on the page"]
+        C --> D[("Saved in<br>your browser")]
+        D <-- "numbers and<br>settings" --> F["Popup"]
     end
-    C -. "GET usage every 90 s, Claude only" .-> G[("claude.ai usage endpoint")]
+    B -- "model, effort, text, usage" --> C
+    C <-. "exact usage, every 90 s<br>(Claude only)" .-> G["claude.ai"]
 ```
 
 **1. The listener watches a copy.** `interceptor.js` sits in the page's room and wraps the browser's `fetch` function. It reads copies of requests and replies, and never changes them.
