@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="You send a message as usual, the extension counts a copy of it, and the usage bar updates">
+  <!-- Drawn explainer: one idea, three moments, at most 5 words per line. Use the banner's five colours. Add or remove panels as the idea needs. -->
+  <style>
+    svg { --card: #12161C; --panel: #1E2530; --accent: #F0B429; --second: #3CCFB0; --soft: #AEB8C7; }
+    .card { fill: var(--card); } .panel { fill: var(--panel); } .accent { fill: var(--accent); } .second { fill: var(--second); }
+    .accent-line { stroke: var(--accent); } .second-line { stroke: var(--second); }
+    text { font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; text-anchor: middle; }
+    .title { font-size: 28px; font-weight: 700; fill: #F4F7F6; } .small { font-size: 23px; fill: var(--soft); }
+    .flow { stroke-dasharray: 10 12; animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -44; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="card" width="1200" height="420" rx="20"/>
+  <g class="panel"><rect x="40" y="40" width="320" height="340" rx="14"/><rect x="440" y="40" width="320" height="340" rx="14"/><rect x="840" y="40" width="320" height="340" rx="14"/></g>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="second-line">
+    <path class="flow" d="M370 150 H410"/><path d="M414 140 L426 150 L414 160"/>
+    <path class="flow" d="M770 150 H810"/><path d="M814 140 L826 150 L814 160"/>
+  </g>
+  <!-- Draw each moment inside its panel, y 70-250 -->
+  <g id="moment-1"><rect x="110" y="96" width="180" height="46" rx="14" fill="#2A3240"/><path d="M130 119h96" stroke="#AEB8C7" stroke-width="6" stroke-linecap="round"/><rect x="110" y="172" width="180" height="52" rx="12" fill="none" stroke="#AEB8C7" stroke-width="4"/><circle class="accent" cx="264" cy="198" r="15"/><path d="M264 206v-15m-6 6l6-6l6 6" fill="none" stroke="#12161C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="moment-2"><rect x="536" y="84" width="104" height="132" rx="10" fill="#2A3240"/><rect x="562" y="104" width="104" height="132" rx="10" fill="#1E2530" stroke="#3CCFB0" stroke-width="4"/><path d="M582 128h64M582 152h64M582 176h40" stroke="#AEB8C7" stroke-width="6" stroke-linecap="round"/><text class="title" x="634" y="224" style="fill:#F0B429">123</text></g>
+  <g id="moment-3"><rect x="880" y="88" width="240" height="140" rx="14" fill="#12161C" stroke="#2A3240" stroke-width="3"/><circle class="second" cx="904" cy="114" r="8"/><rect x="900" y="142" width="200" height="20" rx="6" fill="#262E3A"/><rect class="second" x="900" y="142" width="88" height="20" rx="6"/><rect x="900" y="184" width="200" height="20" rx="6" fill="#262E3A"/><rect class="accent" x="900" y="184" width="140" height="20" rx="6"/></g>
+  <text class="title" x="200" y="300">You send a message</text><text class="small" x="200" y="338">just like always</text>
+  <text class="title" x="600" y="300">It counts a copy</text><text class="small" x="600" y="338">on your computer only</text>
+  <text class="title" x="1000" y="300">Your bars update</text><text class="small" x="1000" y="338">with time until reset</text>
+</svg>

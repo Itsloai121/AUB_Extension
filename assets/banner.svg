@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="AI Usage Bar">
+  <style>
+    svg { --card: #12161C; --dots: #2A3240; --accent: #F0B429; --second: #3CCFB0; --soft: #AEB8C7; }
+    .card { fill: var(--card); } .accent { fill: var(--accent); } .second { fill: var(--second); } .track { fill: #262E3A; }
+    .name { font: 700 76px "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #F4F6F9; letter-spacing: -2px; }
+    .tag { font: 400 27px "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--soft); }
+    .glow { animation: glow 9s ease-in-out infinite; }
+    .fill { transform-box: fill-box; transform-origin: left; animation: fill 7s ease-in-out infinite; }
+    .late { animation-delay: .5s; }
+    .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; }
+    @keyframes glow { 50% { transform: translate(-60px, 24px); } }
+    @keyframes fill { 0%, 60%, 100% { transform: scaleX(1); } 75% { transform: scaleX(.12); } }
+    @keyframes ring { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="var(--dots)"/></pattern>
+    <radialGradient id="light"><stop offset="0" stop-color="var(--second)" stop-opacity=".26"/><stop offset="1" stop-color="var(--second)" stop-opacity="0"/></radialGradient>
+    <clipPath id="edge"><rect width="1200" height="320" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect class="card" width="1200" height="320"/>
+    <circle class="glow" cx="1000" cy="150" r="300" fill="url(#light)"/>
+    <rect x="800" width="400" height="320" fill="url(#dots)"/>
+  </g>
+  <text class="name" x="70" y="164">AI Usage Bar</text>
+  <text class="tag" x="74" y="216">See your Claude and ChatGPT limits before you hit them</text>
+  <g id="motif">
+    <rect x="836" y="62" width="300" height="196" rx="18" fill="#1B212B" stroke="#2A3240" stroke-width="3"/>
+    <circle class="second ring" cx="868" cy="96" r="9"/><circle class="second" cx="868" cy="96" r="9"/>
+    <rect x="890" y="88" width="92" height="16" rx="8" fill="#AEB8C7" opacity=".55"/>
+    <rect class="track" x="860" y="136" width="252" height="26" rx="7"/><rect class="second fill" x="860" y="136" width="112" height="26" rx="7"/>
+    <rect class="track" x="860" y="196" width="252" height="26" rx="7"/><rect class="accent fill late" x="860" y="196" width="184" height="26" rx="7"/>
+    <path d="M885 136v10M910 136v10M935 136v10M960 136v10M986 136v10M1011 136v10M1036 136v10M1061 136v10M1086 136v10M885 196v10M910 196v10M935 196v10M960 196v10M986 196v10M1011 196v10M1036 196v10M1061 196v10M1086 196v10" stroke="#12161C" stroke-width="3" opacity=".6"/>
+  </g>
+</svg>

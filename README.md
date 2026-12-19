@@ -1,77 +1,70 @@
 <div align="center">
 
-# AI Usage Bar
+<img src="assets/banner.svg" alt="AI Usage Bar: see your Claude and ChatGPT limits before you hit them" width="100%">
 
-### See how much of your Claude and ChatGPT limits you have used, and when they reset, without leaving the chat.
+<br>
 
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)
-![Brave and Chromium](https://img.shields.io/badge/Brave_%2F_Chromium-111%2B-FB542B?logo=brave&logoColor=white)
-![One vendored library](https://img.shields.io/badge/dependencies-1_vendored-2ea44f)
-![Local only](https://img.shields.io/badge/your_data-stays_on_your_device-2ea44f)
-![Status](https://img.shields.io/badge/status-early_v0.3.0-orange)
+**A small browser extension that shows how much of your Claude and ChatGPT limits you have used, and when they reset, without leaving the chat.**
 
-[1. Introduction](#1-introduction) &nbsp;•&nbsp;
-[2. Use it and run it safely](#2-how-to-use-it-and-run-it-safely) &nbsp;•&nbsp;
-[3. How it works](#3-deep-dive-how-it-works) &nbsp;•&nbsp;
-[4. Security, scope and metadata](#4-security-scope-and-metadata)
+![JavaScript: Manifest V3](https://img.shields.io/badge/JavaScript-Manifest_V3-1E2530?style=for-the-badge) ![browser: Chromium 111+](https://img.shields.io/badge/browser-Chromium_111+-137A67?style=for-the-badge) ![version: 0.3.0](https://img.shields.io/badge/version-0.3.0-A86D00?style=for-the-badge) ![license: MIT](https://img.shields.io/badge/license-MIT-5B6575?style=for-the-badge)
+
+| 0 | 1 | 3 | ~2,300 |
+|:---:|:---:|:---:|:---:|
+| servers or trackers | browser permission (`storage`) | site addresses it can run on | lines of code, no build step |
+
+[Introduction](#-part-1--introduction) · [Use it safely](#-part-2--how-to-use-it-and-run-it-safely) · [How it works](#-part-3--deep-dive-how-it-works) · [Security & scope](#-part-4--security-scope--metadata)
+
+<img src="assets/demo.gif" alt="The popup scrolls to the Claude card, then the session bar climbs from 42 to 88 percent and turns red as messages are sent" width="392">
+
+<sub>The pictures use made-up sample data.</sub>
 
 </div>
 
 ---
 
-# 1. Introduction
+## 💡 Part 1 · Introduction
 
-## The idea
+### The problem
 
-Claude and ChatGPT both limit how much you can use them. Claude counts your usage in a **5-hour session** and a **7-day week**. ChatGPT counts messages per model in a window (its length is not published and has changed over time) and has separate limits for some features, such as image generation.
+Claude and ChatGPT both limit how much you can use them, and you usually find out too late. **Claude** shows your usage, but only on a settings page you have to open on purpose. **ChatGPT** shows almost nothing until a "limit reached" message stops you.
 
-The problem is that you usually find out about these limits too late:
+### The idea
 
-- **Claude** shows your usage, but only on a settings page you have to open on purpose.
-- **ChatGPT** shows almost nothing until you hit the wall and get a "limit reached" message.
+Put the numbers where you already are. AI Usage Bar adds a small box to the chat page and a popup to the toolbar icon, both with live countdowns.
 
-**AI Usage Bar puts this information where you already are.** It adds a small usage box to the chat page and a popup on the toolbar icon. The box has live countdowns, an animated look, and a status dot that tells you whether the extension itself is healthy.
+<img src="assets/how-it-helps.svg" alt="You send a message as usual, the extension counts a copy of it on your computer, and your usage bars update" width="100%">
 
-## The goal
-
-| Goal | What it means in practice |
+| What you get | Why it helps |
 |---|---|
-| **See it at a glance** | One look at the box tells you how full your session and week are. |
-| **Know when it resets** | A countdown that ticks every second, plus the clock time in the popup. |
-| **Stay out of the way** | The box never covers the chat input. It sits under the chat box, or floats as a small box you can fold up and drag anywhere. |
-| **Learn what the sites will not tell you** | ChatGPT does not publish its caps. The tool works them out from your own usage. |
-| **Stay private** | Nothing leaves your computer. No account, no server, no tracking. |
-| **Stay simple** | Plain JavaScript, no build step. Small enough to read. |
+| **Session and week bars** | One look tells you how full each limit is: green, amber, then red. |
+| **Live reset countdowns** | You know when you can continue, to the second. |
+| **Learned ChatGPT caps** | ChatGPT doesn't publish its caps, so the tool works them out from your own use. |
+| **Model and effort breakdown** | You see which Claude model is using up your week. |
+| **A status dot** | Green, yellow or red tells you if the extension itself is working. |
 
-## What you get
+### The goal
 
-| Feature | Claude | ChatGPT |
-|---|---|---|
-| Session usage (%) | Yes, exact | Learned from your own limit hits, or from a cap you type (shown as ≈) |
-| Week usage (%) | Yes, exact | Only from a cap you type |
-| Reset countdown | Yes, exact, ticking every second | For limits ChatGPT reports (such as image generation). Not guessed for the overall session. |
-| Messages sent | Counted | Counted |
-| Messages left | Estimated | From a learned or typed cap |
-| Tokens used | Estimated, includes the chat so far | Exact for visible text (real tokenizer), includes the chat so far |
-| Tokens left | Estimated | Not available |
-| Breakdown by **model** and **effort** | Yes | Messages per model |
-| Limits the site reports itself ("20 left") | n/a | Yes, with a percentage once the cap is known |
-| Status dot (green / yellow / red) | Yes | Yes |
-| On/off switch per site | Yes | Yes |
+> See the limit coming instead of running into it, with nothing leaving your computer.
 
-> [!NOTE]
-> Some numbers are exact and some are estimates. Section 2 explains which is which, and why.
+### How it compares
 
-## Preview
+| | AI Usage Bar | Claude's usage page | ChatGPT |
+|---|:---:|:---:|:---:|
+| Shown while you chat | ✅ | ❌ | ❌ |
+| Claude session and week % | ✅ exact | ✅ exact | ❌ |
+| ChatGPT message % | ✅ estimate | ❌ | ❌ |
 
-The screenshots use made-up sample data.
+<sub>Based on how both sites behaved when this project last checked them, in November 2026.</sub>
 
-**The toolbar popup**
+<details>
+<summary><b>More pictures</b></summary>
+
+<br>
 
 <table>
   <tr>
-    <td align="center"><b>Dark</b><br><img src="docs/popup-dark.png" width="360" alt="Popup in dark mode: green status dots, ChatGPT limits and learned caps, Claude session and week tapes, per-model breakdown"></td>
-    <td align="center"><b>Light</b><br><img src="docs/popup-light.png" width="360" alt="Popup in light mode with the same content"></td>
+    <td align="center"><b>Dark</b><br><img src="assets/claude-card-dark.png" width="380" alt="The Claude card in dark mode with session and week bars, countdowns and a per-model breakdown"></td>
+    <td align="center"><b>Light</b><br><img src="assets/claude-card-light.png" width="380" alt="The same Claude card in light mode"></td>
   </tr>
 </table>
 
@@ -93,7 +86,36 @@ The screenshots use made-up sample data.
 
 The tapes have a tick every 10%, light travels along them, the background drifts slowly, and a soft band of light sweeps across the box now and then. All of that stops if your system is set to "reduce motion".
 
-## Is this for you?
+</details>
+
+<details>
+<summary><b>Every feature, site by site</b></summary>
+
+<br>
+
+| Feature | Claude | ChatGPT |
+|---|---|---|
+| Session usage (%) | Yes, exact | Learned from your own limit hits, or from a cap you type (shown as ≈) |
+| Week usage (%) | Yes, exact | Only from a cap you type |
+| Reset countdown | Yes, exact, ticking every second | For limits ChatGPT reports (such as image generation). Not guessed for the overall session. |
+| Messages sent | Counted | Counted |
+| Messages left | Estimated | From a learned or typed cap |
+| Tokens used | Estimated, includes the chat so far | Exact for visible text (real tokenizer), includes the chat so far |
+| Tokens left | Estimated | Not available |
+| Breakdown by **model** and **effort** | Yes | Messages per model |
+| Limits the site reports itself ("20 left") | n/a | Yes, with a percentage once the cap is known |
+| Status dot (green / yellow / red) | Yes | Yes |
+| On/off switch per site | Yes | Yes |
+
+> [!NOTE]
+> Some numbers are exact and some are estimates. Section 2 explains which is which, and why.
+
+</details>
+
+<details>
+<summary><b>Is this for you?</b></summary>
+
+<br>
 
 **A good fit if you:**
 - use Claude or ChatGPT heavily and keep hitting limits,
@@ -105,32 +127,91 @@ The tapes have a tick every 10%, light travels along them, the background drifts
 - need exact token counts for Claude (Anthropic does not publish its tokenizer),
 - want to track other people's accounts (it only reads your own).
 
+</details>
+
 ---
 
-# 2. How to use it and run it safely
+## 🚀 Part 2 · How to use it and run it safely
 
-## Requirements
+### What you need
 
-- **Brave** (or any Chromium browser, version 111 or newer: Chrome, Edge, and so on)
-- An account on [claude.ai](https://claude.ai), [chatgpt.com](https://chatgpt.com), or both
+| Requirement | Why |
+|---|---|
+| **Brave, Chrome, Edge** or another Chromium browser, version 111 or newer | The extension uses a feature that arrived in version 111 |
+| An account on [claude.ai](https://claude.ai), [chatgpt.com](https://chatgpt.com) or both | It only reads your own usage |
 
-## Install (about 2 minutes)
+### Install
 
-1. **Get the code.** Either click **Code → Download ZIP** on GitHub and unzip it, or run:
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/ai-usage-bar.git
-   ```
-2. Open `brave://extensions` in the address bar.
-3. Turn on **Developer mode** (top right). This is needed because the extension is loaded from a folder.
-4. Click **Load unpacked** and choose the `ai-usage-bar` folder, the one that contains `manifest.json`.
-5. Click the puzzle-piece icon in the toolbar and **pin** AI Usage Bar.
-6. **Refresh any Claude or ChatGPT tab that was already open.** Extensions only attach to pages loaded *after* they are installed.
-7. Send a message. The box appears on the page.
+**1. Download the project** (or click **Code → Download ZIP** and unzip it):
+
+```powershell
+git clone https://github.com/Itsloai121/AUB_Extension.git
+```
+
+You should see a new `AUB_Extension` folder with `manifest.json` inside.
+
+**2. Open the extensions page:** type `brave://extensions` in the address bar (`chrome://extensions` or `edge://extensions` in those browsers).
+
+**3. Turn on Developer mode.** It's needed because the extension is loaded from a folder.
+
+**4. Click Load unpacked** and choose the `AUB_Extension` folder.
+
+**5. Refresh any Claude or ChatGPT tab that was already open**, then send a message. The box appears under the chat box.
 
 > [!TIP]
-> After you edit any file, go back to `brave://extensions`, click the reload arrow on the extension card, then refresh the chat tab.
+> Click the puzzle-piece icon in the toolbar and **pin** AI Usage Bar, so the popup is one click away.
 
-## The status dot: is it working?
+### Run it safely
+
+> [!WARNING]
+> This extension runs on pages where you are logged in. Load it only from this repository or a folder you trust, never from a copy someone sent you.
+
+- ✅ On the extensions page, open **Details** and check that it only asks for `claude.ai`, `chatgpt.com` and `chat.openai.com`.
+- ✅ On a shared computer, remove the extension when you finish. That deletes its data.
+- ✅ Use the sites' own pages for billing or plan decisions. Some numbers here are estimates, marked **≈**.
+
+<details>
+<summary><b>All the safety advice</b></summary>
+
+<br>
+
+Because this extension runs on pages where you are logged in, take these precautions:
+
+1. **Read the code before you load it.** It is about 2,300 lines of plain JavaScript, CSS and HTML (not counting the bundled tokenizer), with no build step. If you get a copy from somewhere else, compare it with this repository first.
+2. **Only load it from a folder you trust.** Do not load a copy someone sent you in chat or email.
+3. **Check the permissions.** On `brave://extensions` → **Details**, it should ask only for access to `claude.ai`, `chatgpt.com` and `chat.openai.com`. If a different copy asks for more (all websites, cookies, history), do not use it.
+4. **Do not edit the permissions to "make it work everywhere".** It does not need to.
+5. **Use it on your own account only.** It reads your own usage.
+6. **Be careful on shared computers.** Counts are stored in the browser profile. Use **Reset local counts**, or remove the extension, when you are done.
+7. **Turn off debug mode when you finish.** Debug mode logs the path of each site request and what the reply parser saw (never the content). If you used it, run `localStorage.removeItem('aub-debug')` in the page console.
+8. **Do not make billing or plan decisions from the estimates.** Use Claude's and OpenAI's own pages for anything that matters.
+9. **Remove it any time.** Removing the extension deletes its stored data.
+
+</details>
+
+<details>
+<summary><b>The popup and the status dot</b></summary>
+
+<br>
+
+#### Using the popup
+
+Click the toolbar icon. You will see one card per site.
+
+| Control | What it does |
+|---|---|
+| **Status dot and line** (top of each card) | The dot colour above, plus a line such as "Connected, last seen 7s ago. Last message counted 10m ago." Check this first if nothing shows up. |
+| **Switch** on a card | Turns tracking on or off for that site. When off, nothing is recorded and the box is hidden. Both start **on**. |
+| **↻ button** (top right) | Re-reads your Claude usage right now. ChatGPT is updated by the page itself, so this does nothing there. |
+| **Reset local counts** | Clears the message and token counts this extension collected for that site. It asks you to click twice. Numbers that come from the site are kept. |
+| **Forget learned caps** (ChatGPT) | Throws away the caps the tool learned and starts again. |
+| **Show the bar under the chat box** | Turns the on-page box on or off. The popup keeps working. |
+| **Box style on the page** | **Auto** (under the chat box, or floating if it cannot be found), **Only under the chat box**, or **Always a small floating box**. |
+| **Reset its position** | Puts the floating box back in its default corner. |
+| **ChatGPT message caps** | Optional. Type your plan's caps (messages per session, and per week) to get exact percentages. Leave empty to let the tool learn them. |
+| **Session length in hours** | The length of ChatGPT's session window. Empty means 5 hours on the free plan and 3 hours otherwise. |
+
+#### The status dot: is it working?
 
 Every card in the popup, and the box on the page, has a dot next to the site name.
 
@@ -148,24 +229,12 @@ Every card in the popup, and the box on the page, has a dot next to the site nam
 - **Claude usage cannot be read** (check you are logged in, then press ↻).
 - **Claude's numbers are more than 10 minutes old.**
 
-## Using the popup
+</details>
 
-Click the toolbar icon. You will see one card per site.
+<details>
+<summary><b>The box on the page</b></summary>
 
-| Control | What it does |
-|---|---|
-| **Status dot and line** (top of each card) | The dot colour above, plus a line such as "Connected, last seen 7s ago. Last message counted 10m ago." Check this first if nothing shows up. |
-| **Switch** on a card | Turns tracking on or off for that site. When off, nothing is recorded and the box is hidden. Both start **on**. |
-| **↻ button** (top right) | Re-reads your Claude usage right now. ChatGPT is updated by the page itself, so this does nothing there. |
-| **Reset local counts** | Clears the message and token counts this extension collected for that site. It asks you to click twice. Numbers that come from the site are kept. |
-| **Forget learned caps** (ChatGPT) | Throws away the caps the tool learned and starts again. |
-| **Show the bar under the chat box** | Turns the on-page box on or off. The popup keeps working. |
-| **Box style on the page** | **Auto** (under the chat box, or floating if it cannot be found), **Only under the chat box**, or **Always a small floating box**. |
-| **Reset its position** | Puts the floating box back in its default corner. |
-| **ChatGPT message caps** | Optional. Type your plan's caps (messages per session, and per week) to get exact percentages. Leave empty to let the tool learn them. |
-| **Session length in hours** | The length of ChatGPT's session window. Empty means 5 hours on the free plan and 3 hours otherwise. |
-
-## The box on the page
+<br>
 
 **Under the chat box (Auto).** A slim row appears right under the input. It is part of the page layout, so it pushes nothing over the input.
 
@@ -178,7 +247,14 @@ Click the toolbar icon. You will see one card per site.
 
 **Live time.** Countdowns tick every second (for example `2h 13m 58s`). Above one day, seconds are dropped (`3d 3h 59m`). When a countdown reaches zero, the numbers refresh themselves.
 
-## Reading the numbers
+</details>
+
+<details>
+<summary><b>Reading the numbers, and which ones to trust</b></summary>
+
+<br>
+
+#### Reading the numbers
 
 **Tape colours** tell you how full a window is:
 
@@ -196,7 +272,7 @@ Click the toolbar icon. You will see one card per site.
 - **learning the cap** means the tool has seen a limit only once so far and does not trust it yet.
 - **Limit reached, resets in …** appears if the site refused your message because you hit a limit.
 
-## Which numbers can you trust?
+#### Which numbers can you trust?
 
 | Number | How reliable | Where it comes from |
 |---|---|---|
@@ -213,7 +289,14 @@ Click the toolbar icon. You will see one card per site.
 > [!IMPORTANT]
 > **The extension only counts what *this browser* sees.** If you also use Claude or ChatGPT on your phone, in another browser, or with the extension switched off, those messages are not counted locally. Claude's percentages still include them because they come from Claude's servers. Local counts, learned caps and estimates do not.
 
-## ChatGPT: limits and learned caps
+</details>
+
+<details>
+<summary><b>ChatGPT caps and the Claude model breakdown</b></summary>
+
+<br>
+
+#### ChatGPT: limits and learned caps
 
 ChatGPT does not publish how many messages you get, and the numbers change. So the tool learns them from what happens to you.
 
@@ -225,7 +308,7 @@ ChatGPT does not publish how many messages you get, and the numbers change. So t
 
 Because ChatGPT only sends the "N left" numbers when a chat loads, they refresh when you open a new chat or reload the page, not after every message.
 
-## Claude: the model and effort breakdown
+#### Claude: the model and effort breakdown
 
 Under **By model and effort** you get one block per model you have used (for example "Opus 4.1"):
 
@@ -235,21 +318,12 @@ Under **By model and effort** you get one block per model you have used (for exa
 
 If Claude reports a weekly limit for a model you have not used yet in this browser, it still shows up, just without local counts.
 
-## Run it safely
+</details>
 
-Because this extension runs on pages where you are logged in, take these precautions:
+<details>
+<summary><b>Something went wrong?</b></summary>
 
-1. **Read the code before you load it.** It is about 2,300 lines of plain JavaScript, CSS and HTML (not counting the bundled tokenizer), with no build step. If you get a copy from somewhere else, compare it with this repository first.
-2. **Only load it from a folder you trust.** Do not load a copy someone sent you in chat or email.
-3. **Check the permissions.** On `brave://extensions` → **Details**, it should ask only for access to `claude.ai`, `chatgpt.com` and `chat.openai.com`. If a different copy asks for more (all websites, cookies, history), do not use it.
-4. **Do not edit the permissions to "make it work everywhere".** It does not need to.
-5. **Use it on your own account only.** It reads your own usage.
-6. **Be careful on shared computers.** Counts are stored in the browser profile. Use **Reset local counts**, or remove the extension, when you are done.
-7. **Turn off debug mode when you finish.** Debug mode logs the path of each site request and what the reply parser saw (never the content). If you used it, run `localStorage.removeItem('aub-debug')` in the page console.
-8. **Do not make billing or plan decisions from the estimates.** Use Claude's and OpenAI's own pages for anything that matters.
-9. **Remove it any time.** Removing the extension deletes its stored data.
-
-## Troubleshooting
+<br>
 
 | What you see | Likely cause and fix |
 |---|---|
@@ -263,7 +337,7 @@ Because this extension runs on pages where you are logged in, take these precaut
 | Token counts look too low | Open the popup: if it warns that the last reply was not captured, see "Finding problems". |
 | Nothing works after a site update | The sites use internal endpoints that can change. Open the console and look for lines starting with `[AUB]`. |
 
-### Finding problems
+**Finding problems**
 
 Turn on debug mode in the chat tab's console:
 
@@ -279,20 +353,15 @@ Then reload the tab and send a message. You will see, in the console:
 
 **Moving the box.** At the top of `src/content.js`, `CONFIG.anchors` lists the selectors that locate the chat box. Update them to match the site's current markup.
 
+</details>
+
 ---
 
-# 3. Deep dive: how it works
+## 🔬 Part 3 · Deep-dive: how it works
 
-## The big picture, in plain words
+### The big picture
 
-A browser extension can run code inside a web page, but there is a catch: scripts in the page and scripts from an extension live in **two separate "rooms"** that cannot see each other's variables.
-
-AI Usage Bar uses that on purpose, with one script in each room:
-
-- **The listener (`interceptor.js`)** lives in the page's room. It can see the page's network calls, because it wraps the browser's `fetch` function. It only looks at *copies* of requests and replies. It never changes them.
-- **The worker (`content.js`)** lives in the extension's room. It is allowed to save data, use the browser's extension features, and draw the box.
-
-The listener passes short notes to the worker using `window.postMessage`. The worker stores the results, and the popup reads them.
+Scripts in a web page and scripts in an extension live in **two separate "rooms"** that can't see each other's variables. AI Usage Bar puts one script in each room.
 
 ```mermaid
 flowchart LR
@@ -309,7 +378,16 @@ flowchart LR
     C -. "GET usage every 90 s, Claude only" .-> G[("claude.ai usage endpoint")]
 ```
 
-## What each file does
+**1. The listener watches a copy.** `interceptor.js` sits in the page's room and wraps the browser's `fetch` function. It reads copies of requests and replies, and never changes them.
+
+**2. The worker counts.** `content.js` sits in the extension's room. It gets a short summary from the listener, counts the tokens and saves one small event: numbers and names, never your text.
+
+**3. The box and popup draw.** Both read the saved numbers. For Claude, the worker also asks Claude's own usage page for the exact percentages.
+
+<details>
+<summary><b>What each file does</b></summary>
+
+<br>
 
 | File | Role |
 |---|---|
@@ -325,7 +403,14 @@ flowchart LR
 
 Why are there several content scripts in the manifest? The listener must run **first**, before the site's own code, so it runs at `document_start` in the page's room (`"world": "MAIN"`). The worker runs in the extension's room, and on ChatGPT the tokenizer is loaded just before it.
 
-## What happens when you send a Claude message
+</details>
+
+<details>
+<summary><b>What happens when you send a message</b></summary>
+
+<br>
+
+#### What happens when you send a Claude message
 
 ```mermaid
 sequenceDiagram
@@ -357,7 +442,7 @@ In words:
 
 Messages the site **rejects** (for example when you are over the limit) are **not** counted as messages. If the rejection includes a reset time, the box shows "Limit reached, resets in …".
 
-## What happens on ChatGPT
+#### What happens on ChatGPT
 
 ChatGPT is **passive**. The extension makes no requests of its own to ChatGPT. It only listens to what the page already does:
 
@@ -366,7 +451,12 @@ ChatGPT is **passive**. The extension makes no requests of its own to ChatGPT. I
 - When you send a message, it counts the message, reads the model name from the stream, and counts tokens.
 - It also reads your plan name when the page loads it.
 
-## Where the numbers come from
+</details>
+
+<details>
+<summary><b>Where the numbers come from</b></summary>
+
+<br>
 
 | Site | Endpoint (internal, undocumented) | Gives you |
 |---|---|---|
@@ -378,8 +468,7 @@ ChatGPT is **passive**. The extension makes no requests of its own to ChatGPT. I
 | ChatGPT | `GET /backend-api/conversation/{id}` | The chat so far, when you open a chat |
 | ChatGPT | `GET /backend-api/accounts/check/…` | Your plan name |
 
-<details>
-<summary><b>Example: shape of Claude's usage response</b></summary>
+**Example: shape of Claude's usage response**
 
 ```json
 {
@@ -393,13 +482,18 @@ ChatGPT is **passive**. The extension makes no requests of its own to ChatGPT. I
 
 Any key that starts with `seven_day_` becomes a per-model row (except `seven_day_oauth_apps`, which is for third-party apps). A key the extension does not recognise is shown with a tidied-up name instead of being dropped.
 
-</details>
+
 
 **Finding your account ID (Claude).** The extension reads the `lastActiveOrg` cookie from the page. If it is missing, it asks `GET /api/organizations` and picks the matching organisation, or the first one that can chat. When it has to ask for the account list, it also reads your Claude plan name (for example "Max 5x") from it, so the plan label may not always appear. It also learns the ID from any request the page makes.
 
 **How often it asks (Claude only):** about 1.5 seconds after the page loads, about 4 seconds after each message, when the site signals a limit change, when a countdown reaches zero, when you return to the tab, and every 90 seconds while the tab is visible and the switch is on.
 
-## What is stored
+</details>
+
+<details>
+<summary><b>What is stored</b></summary>
+
+<br>
 
 Everything lives in `chrome.storage.local`, which stays in your browser profile.
 
@@ -429,7 +523,14 @@ Alongside the events, the state keeps **chat sizes** (a random chat ID, a token 
 
 Events older than **8 days** are deleted automatically, and at most **4,000** are kept.
 
-## How the session and week windows work
+</details>
+
+<details>
+<summary><b>How usage windows, tokens and "left" are worked out</b></summary>
+
+<br>
+
+#### How the session and week windows work
 
 The extension decides which events belong to "this session" and "this week" like this:
 
@@ -441,7 +542,7 @@ The extension decides which events belong to "this session" and "this week" like
 | ChatGPT session | A **rolling** window of your chosen length (5 hours on the free plan, 3 hours otherwise, unless you set it). **No reset time is shown**, because ChatGPT does not publish one. |
 | ChatGPT or no site data (week) | A rolling 7 days of your own messages, with no reset time. |
 
-## How tokens are counted
+#### How tokens are counted
 
 **Claude** does not publish its tokenizer, so `tokenizer.js` guesses by script, because different alphabets cost different amounts:
 
@@ -464,7 +565,7 @@ It learns "the chat so far" in two ways: from the history the page loads when yo
 
 **What is still missing.** Hidden reasoning, system instructions, tools and file processing are not visible from the browser. Real usage is therefore always somewhat higher than the counted number.
 
-## How "messages left" and "tokens left" are estimated (Claude)
+#### How "messages left" and "tokens left" are estimated (Claude)
 
 Claude tells you the **percentage** used, not the **size** of the limit. The extension works the size out from your own usage:
 
@@ -482,7 +583,7 @@ left  ≈ 15,000 − 6,000 = 9,000 tokens
 
 The same idea gives "messages left". It is only shown once at least **3%** is used (below that, tiny numbers make the maths wildly wrong). It is also skewed if you used Claude somewhere this browser did not see.
 
-## How ChatGPT caps are learned
+#### How ChatGPT caps are learned
 
 | Source | Rule |
 |---|---|
@@ -493,14 +594,21 @@ The same idea gives "messages left". It is only shown once at least **3%** is us
 | **Counter whose window already ended** | Shown as full again (it has refilled), with no reset time. |
 | **Your typed cap** | Always wins over a learned one. |
 
-## How effort and model are detected
+</details>
+
+<details>
+<summary><b>How models, effort and replies are read</b></summary>
+
+<br>
+
+#### How effort and model are detected
 
 - **Model:** taken from Claude's stream (`message_start`) or ChatGPT's stream (`model_slug`). If the stream does not say, it falls back to the model named in your request.
 - **Effort:** the extension scans the request for any field whose name contains `effort`, `thinking`, `reasoning` or `paprika` (up to two levels deep). A field with "effort" in its name wins. Values like `true` or `enabled` become "thinking", and `none` or `off` become "off". If nothing is found, the effort is shown as "default".
 
 The exact field names are not documented by either site, which is why this part is the most likely to need a tweak (see "Finding problems").
 
-## How the reply is read
+#### How the reply is read
 
 Both sites stream replies as many small pieces. The listener reassembles the text so it can be counted:
 
@@ -510,7 +618,14 @@ Both sites stream replies as many small pieces. The listener reassembles the tex
 
 Two bugs were found and fixed in this area: a "replace" operation used to be added on top of the streamed text (double counting), and a reply that arrived nested inside a patch used to be lost entirely (counted as 0 tokens). The popup warns if a reply is ever captured as empty.
 
-## How the status dot decides
+</details>
+
+<details>
+<summary><b>How the status dot and the box stay reliable</b></summary>
+
+<br>
+
+#### How the status dot decides
 
 One function (`AUB.health`) is used by both the popup and the page:
 
@@ -524,7 +639,7 @@ otherwise                            → green
 
 A heartbeat from each open tab (every 30 seconds) tells the popup the page is alive. The hook marker is a small attribute that the listener sets on the page; the worker checks it from the other room.
 
-## How the box stays in place
+#### How the box stays in place
 
 Both sites are single-page apps that re-draw the chat box often. The worker:
 
@@ -534,114 +649,26 @@ Both sites are single-page apps that re-draw the chat box often. The worker:
 - picks a light or dark style from the page's own theme, falling back to the background colour and then your system setting,
 - redraws fully every 30 seconds, and updates only the clock text every second, so the clocks stay smooth without rebuilding the box.
 
-## Reliability details
+#### Reliability details
 
 - **No lost updates.** Several events can arrive at once (for example two quick messages). Writes are queued one at a time inside the tab, and a Web Lock does the same across tabs of the same site.
 - **Safe on extension reload.** If the extension is reloaded while a tab is open, errors from the old copy are caught and logged at debug level, so they never reach the page. Refresh the tab to attach the new copy.
 - **Never breaks the page.** Every hook is wrapped so that if the extension fails, the site carries on normally.
 - **Light on the page.** The ChatGPT tokenizer (about 2.7 MB) loads once per ChatGPT tab and parses in roughly a tenth of a second. Counting a very long text takes milliseconds.
 
----
+</details>
 
-# 4. Security, scope and metadata
+<details>
+<summary><b>Project structure</b></summary>
 
-## Security at a glance
-
-| Question | Answer |
-|---|---|
-| Does it send my data anywhere? | **No.** No analytics, no remote server, no remote code. |
-| Does it store my messages? | **No.** Message text is read in memory only to count tokens, then dropped. Only numbers, model names and random chat IDs are saved. |
-| Does it change what I send or receive? | **No.** It reads copies of replies and never alters a request. |
-| Does it make network requests itself? | **Only on claude.ai:** a `GET` to your own usage endpoint (and, if needed to find your account ID, `GET /api/organizations`), using your existing login. Nothing on ChatGPT. |
-| Does it need my password or tokens? | **No.** It never reads or handles them. The `lastActiveOrg` cookie (an account ID, not a login) is read only to know which usage URL to call. |
-| Does it work on other websites? | **No.** It is limited to `claude.ai`, `chatgpt.com` and `chat.openai.com`. |
-| Does it load code from the internet? | **No.** The one library it uses is bundled in the repository. |
-
-## Permissions, explained
-
-| Permission | Why it is needed |
-|---|---|
-| `storage` | Save your settings, counts and the floating box position in the browser. |
-| `https://claude.ai/*` | Run on Claude and call its usage endpoint. |
-| `https://chatgpt.com/*` and `https://chat.openai.com/*` | Run on ChatGPT (the second is the older address). |
-| Content scripts | Load the listener, worker, tokenizer and box styles on those pages only. |
-
-**Not requested:** `tabs`, `cookies`, `webRequest`, `history`, `downloads`, `<all_urls>`, background scripts, or any remote code.
-
-## The bundled library
-
-| | |
-|---|---|
-| **Library** | [`gpt-tokenizer`](https://github.com/niieani/gpt-tokenizer) 4.1.2, `o200k_base` encoding only |
-| **License** | MIT (copy in `src/vendor/LICENSE-gpt-tokenizer.txt`) |
-| **Where it loads** | `chatgpt.com` and `chat.openai.com` only |
-| **Size** | about 2.7 MB |
-| **Why bundled, not downloaded** | The extension never loads code from the network. A bundled file can be read, diffed and pinned. |
-
-## Data handling
-
-- **Where:** your browser profile (`chrome.storage.local`). Nothing is synced or uploaded.
-- **How long:** events and chat sizes older than 8 days are removed automatically.
-- **How to delete it:** use **Reset local counts** and **Forget learned caps** for one site, or remove the extension to delete everything.
-
-## Known limits and risks (read these)
-
-> [!WARNING]
-> **It relies on undocumented endpoints.** Claude's usage endpoint and ChatGPT's limits response are internal and not published as public APIs. They can change or disappear without notice. Using internal endpoints may not be covered by the sites' terms of service. This tool is meant for **personal use on your own account**, makes only one light read request, and you use it **at your own risk**.
-
-- **Page scripts can send fake notes.** `window.postMessage` is open to any script on the same page. The worker checks the sender and a tag, but a hostile page script could still send fake events. The worst case is wrong **local counts**. It cannot read your storage or change your account.
-- **Page scripts can see the same notes, and the box.** The listener passes message text to the worker through `postMessage`, and the box is ordinary page content. Scripts on the page could technically see both, but they already see the same text (it is their own request), and the box only holds numbers.
-- **Estimates are not exact.** Learned caps can be too low if you used the service somewhere this browser did not see. See sections 2 and 3.
-- **Only this browser is counted.** Usage on other devices does not appear in local counts.
-- **Fragile by nature.** Site updates can move the chat box, rename fields or change the stream format.
-- **Not independently audited.** It is a small personal project. Read the code.
-
-## Scope
-
-| In scope | Out of scope |
-|---|---|
-| Showing Claude session and week usage and resets | Sending messages, automating chats or bypassing limits |
-| Showing ChatGPT counts, reported feature limits, and learned or typed caps | Exact token accounting (hidden tokens cannot be seen) |
-| Per-model and per-effort breakdown for Claude | Per-effort breakdown for ChatGPT |
-| A box that stays out of the way (inline or floating, foldable, draggable) | Changing or restyling the chat sites themselves |
-| Light and dark themes, Brave and Chromium | Firefox and Safari (not tested) |
-| Local-only storage | Syncing, accounts, sharing or cloud backup |
-| Your own account | Team dashboards or tracking other users |
-
-## Project metadata
-
-| | |
-|---|---|
-| **Name** | AI Usage Bar |
-| **Version** | 0.3.0 (early) |
-| **Type** | Browser extension, Manifest V3 |
-| **Browsers** | Brave and other Chromium browsers, version 111 or newer |
-| **Languages** | JavaScript, HTML, CSS |
-| **Size of the code** | about 2,300 lines, not counting the bundled tokenizer |
-| **Dependencies / build step** | One bundled library (`gpt-tokenizer`, MIT) / none |
-| **Runs on** | `claude.ai`, `chatgpt.com`, `chat.openai.com` |
-| **Storage** | `chrome.storage.local` (local only) |
-| **Own network calls** | Claude usage `GET` only |
-| **Endpoint shapes last checked** | November 2026 |
-| **Status** | Early. ChatGPT message counting has been confirmed on the live site. The rest is covered by simulated-browser tests that are not included in this repository yet. |
-| **License** | Add a `LICENSE` file (MIT is a common choice for a small personal tool) |
-| **Maintainer** | YOUR-NAME ([@YOUR-USERNAME](https://github.com/YOUR-USERNAME)) |
-
-## Changelog
-
-| Version | Changes |
-|---|---|
-| **0.3.0** | A usage box that no longer covers the page: slim row under the chat box, or a small floating box that starts folded in the top-right corner, can be dragged and remembers its place. Countdowns tick every second. Animated background, light sweep and shimmering tapes (off when "reduce motion" is set). Status dot: green, yellow or red. New popup settings: box style and reset position. Reply-capture fixes for ChatGPT's "replace" operations and nested replies. |
-| **0.2.0** | ChatGPT: reset times that were only guesses are hidden. Percentages from "N left" counters. Caps learned from limit hits and "mini" fallbacks. Tokens now count the whole chat so far, with OpenAI's real tokenizer for ChatGPT. Reply-capture diagnostics and a warning in the popup. |
-| **0.1.1** | Connection status line in the popup. Floating fallback when the chat box is not found. |
-| **0.1.0** | First version. |
-
-## Project structure
+<br>
 
 ```text
-ai-usage-bar/
+AUB_Extension/
 ├── manifest.json            Extension config, permissions and target sites
 ├── README.md                This file
+├── LICENSE                  MIT license
+├── assets/                  Banner, demo and pictures used in this README
 ├── docs/
 │   ├── popup-dark.png       Sample screenshots (made-up data)
 │   ├── popup-light.png
@@ -668,7 +695,144 @@ ai-usage-bar/
         └── README.md
 ```
 
-## Contributing
+</details>
+
+---
+
+## 🔒 Part 4 · Security, Scope & Metadata
+
+### Security
+
+| Question | Answer |
+|---|---|
+| **What does it read?** | Copies of your chat requests and replies, in memory, only to count them. It never changes them. |
+| **Does it use the internet?** | Only to read your own usage from `claude.ai`, with your existing login. Nothing on ChatGPT. |
+| **Does it need special permissions?** | One: `storage`, to save its counts. It runs only on `claude.ai`, `chatgpt.com` and `chat.openai.com`. |
+| **Does it store personal data or passwords?** | No message text and no passwords. Only numbers, model names and random chat IDs, for up to 8 days, in your browser. |
+
+> [!WARNING]
+> It relies on internal, undocumented parts of both sites. They can change without notice, and using them may not be covered by the sites' terms. Use it on your own account and at your own risk.
+
+**Found a bug?** Open an [issue](https://github.com/Itsloai121/AUB_Extension/issues). **Found a security problem?** Report it privately from the repo's [Security tab](https://github.com/Itsloai121/AUB_Extension/security), so it can be fixed before everyone knows about it.
+
+<details>
+<summary><b>More security answers, permissions and data handling</b></summary>
+
+<br>
+
+#### Security at a glance
+
+| Question | Answer |
+|---|---|
+| Does it send my data anywhere? | **No.** No analytics, no remote server, no remote code. |
+| Does it store my messages? | **No.** Message text is read in memory only to count tokens, then dropped. Only numbers, model names and random chat IDs are saved. |
+| Does it change what I send or receive? | **No.** It reads copies of replies and never alters a request. |
+| Does it make network requests itself? | **Only on claude.ai:** a `GET` to your own usage endpoint (and, if needed to find your account ID, `GET /api/organizations`), using your existing login. Nothing on ChatGPT. |
+| Does it need my password or tokens? | **No.** It never reads or handles them. The `lastActiveOrg` cookie (an account ID, not a login) is read only to know which usage URL to call. |
+| Does it work on other websites? | **No.** It is limited to `claude.ai`, `chatgpt.com` and `chat.openai.com`. |
+| Does it load code from the internet? | **No.** The one library it uses is bundled in the repository. |
+
+#### Permissions, explained
+
+| Permission | Why it is needed |
+|---|---|
+| `storage` | Save your settings, counts and the floating box position in the browser. |
+| `https://claude.ai/*` | Run on Claude and call its usage endpoint. |
+| `https://chatgpt.com/*` and `https://chat.openai.com/*` | Run on ChatGPT (the second is the older address). |
+| Content scripts | Load the listener, worker, tokenizer and box styles on those pages only. |
+
+**Not requested:** `tabs`, `cookies`, `webRequest`, `history`, `downloads`, `<all_urls>`, background scripts, or any remote code.
+
+#### The bundled library
+
+| | |
+|---|---|
+| **Library** | [`gpt-tokenizer`](https://github.com/niieani/gpt-tokenizer) 4.1.2, `o200k_base` encoding only |
+| **License** | MIT (copy in `src/vendor/LICENSE-gpt-tokenizer.txt`) |
+| **Where it loads** | `chatgpt.com` and `chat.openai.com` only |
+| **Size** | about 2.7 MB |
+| **Why bundled, not downloaded** | The extension never loads code from the network. A bundled file can be read, diffed and pinned. |
+
+#### Data handling
+
+- **Where:** your browser profile (`chrome.storage.local`). Nothing is synced or uploaded.
+- **How long:** events and chat sizes older than 8 days are removed automatically.
+- **How to delete it:** use **Reset local counts** and **Forget learned caps** for one site, or remove the extension to delete everything.
+
+</details>
+
+<details>
+<summary><b>Known limits and risks</b></summary>
+
+<br>
+
+> [!WARNING]
+> **It relies on undocumented endpoints.** Claude's usage endpoint and ChatGPT's limits response are internal and not published as public APIs. They can change or disappear without notice. Using internal endpoints may not be covered by the sites' terms of service. This tool is meant for **personal use on your own account**, makes only one light read request, and you use it **at your own risk**.
+
+- **Page scripts can send fake notes.** `window.postMessage` is open to any script on the same page. The worker checks the sender and a tag, but a hostile page script could still send fake events. The worst case is wrong **local counts**. It cannot read your storage or change your account.
+- **Page scripts can see the same notes, and the box.** The listener passes message text to the worker through `postMessage`, and the box is ordinary page content. Scripts on the page could technically see both, but they already see the same text (it is their own request), and the box only holds numbers.
+- **Estimates are not exact.** Learned caps can be too low if you used the service somewhere this browser did not see. See sections 2 and 3.
+- **Only this browser is counted.** Usage on other devices does not appear in local counts.
+- **Fragile by nature.** Site updates can move the chat box, rename fields or change the stream format.
+- **Not independently audited.** It is a small personal project. Read the code.
+
+</details>
+
+### Scope
+
+| ✅ It does | ❌ It doesn't |
+|---|---|
+| Show Claude session and week usage, and resets | Send messages, automate chats or get around limits |
+| Show ChatGPT counts, reported limits and learned caps | Count hidden tokens, which can't be seen from a browser |
+| Work in light and dark, in Chromium browsers | Work in Firefox or Safari (not tested) |
+| Count what this browser sees | See your phone or other browsers |
+
+<details>
+<summary><b>The full scope list</b></summary>
+
+<br>
+
+| In scope | Out of scope |
+|---|---|
+| Showing Claude session and week usage and resets | Sending messages, automating chats or bypassing limits |
+| Showing ChatGPT counts, reported feature limits, and learned or typed caps | Exact token accounting (hidden tokens cannot be seen) |
+| Per-model and per-effort breakdown for Claude | Per-effort breakdown for ChatGPT |
+| A box that stays out of the way (inline or floating, foldable, draggable) | Changing or restyling the chat sites themselves |
+| Light and dark themes, Brave and Chromium | Firefox and Safari (not tested) |
+| Local-only storage | Syncing, accounts, sharing or cloud backup |
+| Your own account | Team dashboards or tracking other users |
+
+</details>
+
+### Metadata
+
+| | |
+|---|---|
+| **Version** | 0.3.0 (early) |
+| **Status** | ChatGPT message counting was confirmed on the live site. The rest was covered by simulated-browser tests that aren't in this repository yet. |
+| **Language** | JavaScript, HTML, CSS |
+| **Dependencies** | One bundled library, [`gpt-tokenizer`](https://github.com/niieani/gpt-tokenizer) 4.1.2 (MIT) |
+| **License** | [MIT](LICENSE): use it and change it freely, as long as the name and license text stay with it |
+| **Author** | [Itsloai121](https://github.com/Itsloai121) |
+
+<details>
+<summary><b>Changelog</b></summary>
+
+<br>
+
+| Version | Changes |
+|---|---|
+| **0.3.0** | A usage box that no longer covers the page: slim row under the chat box, or a small floating box that starts folded in the top-right corner, can be dragged and remembers its place. Countdowns tick every second. Animated background, light sweep and shimmering tapes (off when "reduce motion" is set). Status dot: green, yellow or red. New popup settings: box style and reset position. Reply-capture fixes for ChatGPT's "replace" operations and nested replies. |
+| **0.2.0** | ChatGPT: reset times that were only guesses are hidden. Percentages from "N left" counters. Caps learned from limit hits and "mini" fallbacks. Tokens now count the whole chat so far, with OpenAI's real tokenizer for ChatGPT. Reply-capture diagnostics and a warning in the popup. |
+| **0.1.1** | Connection status line in the popup. Floating fallback when the chat box is not found. |
+| **0.1.0** | First version. |
+
+</details>
+
+<details>
+<summary><b>Contributing</b></summary>
+
+<br>
 
 Issues and pull requests are welcome. The most useful contributions are:
 
@@ -679,12 +843,18 @@ Issues and pull requests are welcome. The most useful contributions are:
 
 When you report a problem, include your browser version, which site, and any `[AUB]` console lines. **Never paste your conversations or cookies.**
 
-## Disclaimer
+</details>
 
-AI Usage Bar is an independent personal project. It is **not affiliated with, endorsed by, or supported by Anthropic or OpenAI**. "Claude" and "ChatGPT" are trademarks of their respective owners.
+<sub>AI Usage Bar is an independent personal project. It is **not affiliated with, endorsed by, or supported by Anthropic or OpenAI**. "Claude" and "ChatGPT" are trademarks of their respective owners.</sub>
+
+---
 
 <div align="center">
 
-<sub>Built for people who would rather see the limit coming than run into it.</sub>
+**More from Itsloai121**
+
+[mythic-pen](https://github.com/Itsloai121/mythic-pen): draw over anything on your Windows screen
+<br>
+[WinCore](https://github.com/Itsloai121/WinCore): seven small native tools for Windows
 
 </div>
